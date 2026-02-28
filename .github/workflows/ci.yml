@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Run static analysis
+        run: flutter analyze --fatal-infos
+
+      - name: Run unit & widget tests with coverage
+        run: flutter test --coverage --coverage-path=coverage/lcov.info
+
+      - name: Check coverage threshold (80%)
+        run: |
+          pip install lcov_cobertura --quiet
+          lcov --summary coverage/lcov.info 2>&1 | tee coverage_summary.txt
+          LINES=$(grep -oP 'lines\.*: \K[\d.]+(?=%)' coverage_summary.txt | head -1)
+          echo "Line coverage: ${LINES}%"
+          if (( $(echo "$LINES < 80" | bc -l) )); then
+            echo "::error::Coverage ${LINES}% is below the 80% threshold"
+            exit 1
+          fi
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: coverage/lcov.info
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Post test results as PR comment
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let summary = '';
+            try {
+              summary = fs.readFileSync('coverage_summary.txt', 'utf8');
+            } catch (_) {
+              summary = 'Coverage summary not available.';
+            }
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## ✅ CI Results\n\n\`\`\`\n${summary}\n\`\`\``
+            });

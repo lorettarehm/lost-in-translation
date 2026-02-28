@@ -1,0 +1,51 @@
+name: README Auto-Update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pubspec.yaml'
+      - 'CHANGELOG.md'
+      - 'docs/**'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    name: Update README badges and sections
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract version from pubspec.yaml
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Update version badge in README
+        run: |
+          VERSION=${{ steps.version.outputs.version }}
+          sed -i "s|version-[0-9.]*-blue|version-${VERSION}-blue|g" README.md || true
+
+      - name: Commit updated README (if changed)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet README.md; then
+            echo "README unchanged – nothing to commit"
+          else
+            git add README.md
+            git commit -m "chore: auto-update README [skip ci]
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+            git push
+          fi
