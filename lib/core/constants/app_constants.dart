@@ -8,8 +8,8 @@ library app_constants;
 class LLMConstants {
   LLMConstants._();
 
-  /// Primary model identifier (Llama 3.2 3B).
-  static const String modelName = 'llama-3.2-3b';
+  /// Primary model identifier (Llama 3.2 3B, name without version/variant suffix).
+  static const String modelIdentifier = 'llama-3.2-3b';
 
   /// Quantized model variant for mobile efficiency.
   static const String modelVariant = 'q4_k_m';
