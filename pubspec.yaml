@@ -1,0 +1,61 @@
+name: human_communication_app
+description: A production-ready offline-first human communication app with on-device LLM inference.
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.4.0
+  riverpod_annotation: ^2.3.0
+  sqflite: ^2.3.0
+  path_provider: ^2.1.1
+  path: ^1.8.3
+  encrypt: ^5.0.3
+  flutter_secure_storage: ^9.0.0
+  go_router: ^12.1.3
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.8.1
+  logger: ^2.0.2
+  shared_preferences: ^2.2.2
+  permission_handler: ^11.0.1
+  connectivity_plus: ^5.0.2
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.7
+  freezed: ^2.4.5
+  json_serializable: ^6.7.1
+  riverpod_generator: ^2.3.9
+  mockito: ^5.4.4
+  integration_test:
+    sdk: flutter
+  coverage: ^1.7.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/models/
+    - assets/fonts/
+    - assets/images/
+    - assets/translations/
+
+  fonts:
+    - family: AppFont
+      fonts:
+        - asset: assets/fonts/AppFont-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/AppFont-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AppFont-Bold.ttf
+          weight: 700
