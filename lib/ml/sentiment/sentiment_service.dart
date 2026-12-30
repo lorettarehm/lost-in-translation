@@ -18,7 +18,9 @@ abstract interface class SentimentService {
 class StubSentimentService implements SentimentService {
   @override
   Future<SentimentResult> analyze(String text) async {
-    AppLogger.instance.d('StubSentimentService: returning neutral for "$text"');
+    AppLogger.instance.d(
+      'StubSentimentService: returning neutral (inputLength=${text.length})',
+    );
     await Future<void>.delayed(const Duration(milliseconds: 50));
     return const SentimentResult(
       label: EmotionLabel.neutral,

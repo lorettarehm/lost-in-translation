@@ -3,9 +3,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/errors/exceptions.dart';
 import '../../core/utils/logger.dart';
-import '../../domain/entities/sentiment_result.dart';
 
 /// Abstract interface for on-device LLM inference.
 abstract interface class LLMService {

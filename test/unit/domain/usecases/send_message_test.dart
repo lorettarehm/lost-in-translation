@@ -5,10 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
-import '../../../../lib/domain/entities/message.dart';
-import '../../../../lib/domain/repositories/message_repository.dart';
-import '../../../../lib/domain/usecases/send_message.dart';
-import '../../../../lib/core/errors/failures.dart';
+import 'package:human_communication_app/domain/entities/message.dart';
+import 'package:human_communication_app/domain/repositories/message_repository.dart';
+import 'package:human_communication_app/domain/usecases/send_message.dart';
+import 'package:human_communication_app/core/errors/failures.dart';
 
 @GenerateMocks([MessageRepository])
 import 'send_message_test.mocks.dart';

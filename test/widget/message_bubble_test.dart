@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../lib/presentation/widgets/message_bubble.dart';
+import 'package:human_communication_app/presentation/widgets/message_bubble.dart';
 
 void main() {
   Widget buildBubble({
@@ -39,9 +39,10 @@ void main() {
         buildBubble(content: 'Hi there', isUser: true),
       );
 
-      final semantics = tester.getSemantics(find.byType(MessageBubble));
-      expect(semantics.label, contains('You said'));
-      expect(semantics.label, contains('Hi there'));
+      expect(
+        find.bySemanticsLabel(RegExp(r'^You said: Hi there')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('has semantics label for assistant message', (tester) async {
@@ -49,8 +50,10 @@ void main() {
         buildBubble(content: 'I can help', isUser: false),
       );
 
-      final semantics = tester.getSemantics(find.byType(MessageBubble));
-      expect(semantics.label, contains('Assistant said'));
+      expect(
+        find.bySemanticsLabel(RegExp(r'^Assistant said: I can help')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('includes sentiment in semantics label', (tester) async {
@@ -62,8 +65,10 @@ void main() {
         ),
       );
 
-      final semantics = tester.getSemantics(find.byType(MessageBubble));
-      expect(semantics.label, contains('joy'));
+      expect(
+        find.bySemanticsLabel(RegExp(r'Detected emotion: joy')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders timestamp when provided', (tester) async {

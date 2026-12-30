@@ -3,8 +3,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../lib/domain/entities/sentiment_result.dart';
-import '../../../../lib/ml/sentiment/sentiment_service.dart';
+import 'package:human_communication_app/domain/entities/sentiment_result.dart';
+import 'package:human_communication_app/ml/sentiment/sentiment_service.dart';
 
 void main() {
   late StubSentimentService service;

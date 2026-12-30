@@ -4,7 +4,6 @@
 import 'package:flutter/material.dart';
 
 /// Dart extensions used throughout the application.
-library extensions;
 
 // ---------------------------------------------------------------------------
 // String extensions

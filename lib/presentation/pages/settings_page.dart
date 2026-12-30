@@ -4,6 +4,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/constants/app_constants.dart';
+import '../../core/di/injection.dart';
+import '../../core/utils/logger.dart';
 import '../providers/theme_provider.dart';
 
 /// Settings page for theme, accessibility, and privacy options.
@@ -21,7 +24,6 @@ class SettingsPage extends ConsumerWidget {
         children: [
           _SectionHeader(label: 'Appearance'),
           _ThemeTile(current: themeMode, ref: ref),
-          _VariantTile(current: variant, ref: ref),
           const Divider(),
           _SectionHeader(label: 'Accessibility'),
           SwitchListTile(
@@ -60,14 +62,14 @@ class SettingsPage extends ConsumerWidget {
             title: const Text('Delete all data'),
             textColor: Theme.of(context).colorScheme.error,
             iconColor: Theme.of(context).colorScheme.error,
-            onTap: () => _confirmDeleteAll(context),
+            onTap: () => _confirmDeleteAll(context, ref),
           ),
         ],
       ),
     );
   }
 
-  void _confirmDeleteAll(BuildContext context) {
+  void _confirmDeleteAll(BuildContext context, WidgetRef ref) {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -81,12 +83,49 @@ class SettingsPage extends ConsumerWidget {
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx),
+            onPressed: () async {
+              Navigator.pop(ctx);
+              await _deleteAllData(context, ref);
+            },
             child: const Text('Delete'),
           ),
         ],
       ),
     );
+  }
+
+  Future<void> _deleteAllData(BuildContext context, WidgetRef ref) async {
+    try {
+      final dbSource = ref.read(databaseDatasourceProvider);
+      final db = await dbSource.database;
+      await db.transaction((txn) async {
+        await txn.delete(DatabaseConstants.messagesTable);
+        await txn.delete(DatabaseConstants.conversationsTable);
+        await txn.delete(DatabaseConstants.userProfilesTable);
+      });
+
+      final encryption = ref.read(encryptionDatasourceProvider);
+      await encryption.rotateKey();
+
+      final prefs = await ref.read(sharedPreferencesProvider.future);
+      final themeModeName = ref.read(themeModeProvider).name;
+      await prefs.clear();
+      await prefs.setString(PreferenceKeys.themeMode, themeModeName);
+      await prefs.setBool(PreferenceKeys.onboardingComplete, true);
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('All local data has been deleted.')),
+        );
+      }
+    } catch (e, st) {
+      AppLogger.instance.e('Failed to delete local data', e, st);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Failed to delete data. Please retry.')),
+        );
+      }
+    }
   }
 }
 
@@ -135,13 +174,4 @@ class _ThemeTile extends StatelessWidget {
       ),
     );
   }
-}
-
-class _VariantTile extends StatelessWidget {
-  const _VariantTile({required this.current, required this.ref});
-  final AccessibleThemeVariant current;
-  final WidgetRef ref;
-
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
 }

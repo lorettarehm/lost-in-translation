@@ -28,12 +28,16 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
       - name: Run tests with coverage
         run: flutter test --coverage --coverage-path=coverage/lcov.info
 
       - name: Generate coverage summary
         run: |
-          sudo apt-get install -y lcov --quiet
+          sudo apt-get update
+          sudo apt-get install -y lcov bc --quiet
           lcov --summary coverage/lcov.info | tee coverage_summary.txt
           LINES=$(grep -oP 'lines\.*: \K[\d.]+(?=%)' coverage_summary.txt | head -1)
           echo "COVERAGE=${LINES}" >> "$GITHUB_ENV"

@@ -4,8 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../lib/domain/entities/sentiment_result.dart';
-import '../../lib/presentation/widgets/sentiment_indicator.dart';
+import 'package:human_communication_app/domain/entities/sentiment_result.dart';
+import 'package:human_communication_app/presentation/widgets/sentiment_indicator.dart';
 
 void main() {
   Widget buildIndicator(SentimentResult result) {
@@ -35,10 +35,10 @@ void main() {
       const result = SentimentResult(label: EmotionLabel.anger, score: 0.88);
       await tester.pumpWidget(buildIndicator(result));
 
-      final semantics =
-          tester.getSemantics(find.byType(SentimentIndicator));
-      expect(semantics.label, contains('anger'));
-      expect(semantics.label, contains('88'));
+      expect(
+        find.bySemanticsLabel(RegExp(r'Detected emotion: anger, confidence 88 percent')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders emoji for joy emotion', (tester) async {

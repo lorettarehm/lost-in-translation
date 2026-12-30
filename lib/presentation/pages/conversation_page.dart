@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/extensions.dart';
+import '../../domain/entities/message.dart';
 import '../providers/conversation_provider.dart';
 import '../providers/sentiment_provider.dart';
 import '../widgets/communication_input.dart';
-import '../widgets/loading_indicator.dart';
 import '../widgets/message_bubble.dart';
 import '../widgets/sentiment_indicator.dart';
 
@@ -57,7 +57,7 @@ class ConversationPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildMessageList(BuildContext context, List messages) {
+  Widget _buildMessageList(BuildContext context, List<Message> messages) {
     if (messages.isEmpty) {
       return const Center(
         child: Semantics(

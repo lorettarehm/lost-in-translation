@@ -30,7 +30,20 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final themeVariant = ref.watch(accessibleThemeVariantProvider);
     final router = ref.watch(appRouterProvider);
+
+    final (theme, darkTheme) = switch (themeVariant) {
+      AccessibleThemeVariant.standard => (AppTheme.lightTheme, AppTheme.darkTheme),
+      AccessibleThemeVariant.highContrast => (
+          AppTheme.highContrastTheme,
+          AppTheme.highContrastTheme,
+        ),
+      AccessibleThemeVariant.sensoryFriendly => (
+          AppTheme.sensoryFriendlyTheme,
+          AppTheme.sensoryFriendlyTheme,
+        ),
+    };
 
     return MaterialApp.router(
       title: 'Lost in Translation',
@@ -40,8 +53,8 @@ class MyApp extends ConsumerWidget {
       routerConfig: router,
 
       // Theming
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: theme,
+      darkTheme: darkTheme,
       themeMode: themeMode,
 
       // Localizations
@@ -59,8 +72,9 @@ class MyApp extends ConsumerWidget {
       builder: (context, child) {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(
-              MediaQuery.of(context).textScaleFactor.clamp(0.85, 2.0),
+            textScaler: MediaQuery.textScalerOf(context).clamp(
+              minScaleFactor: 0.85,
+              maxScaleFactor: 2.0,
             ),
           ),
           child: child!,

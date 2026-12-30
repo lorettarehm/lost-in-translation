@@ -27,7 +27,7 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
-      body: _buildBody(context, state),
+      body: _buildBody(context, ref, state),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.go('/conversation/new'),
         icon: const Icon(Icons.add),
@@ -37,7 +37,11 @@ class HomePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context, ConversationListState state) {
+  Widget _buildBody(
+    BuildContext context,
+    WidgetRef ref,
+    ConversationListState state,
+  ) {
     if (state.isLoading) {
       return const Center(child: AppLoadingIndicator());
     }

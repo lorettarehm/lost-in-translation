@@ -5,10 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
-import '../../../../lib/data/datasources/local/database_datasource.dart';
-import '../../../../lib/data/datasources/local/encryption_datasource.dart';
-import '../../../../lib/data/repositories/message_repository_impl.dart';
-import '../../../../lib/domain/entities/message.dart';
+import 'package:human_communication_app/data/datasources/local/database_datasource.dart';
+import 'package:human_communication_app/data/datasources/local/encryption_datasource.dart';
+import 'package:human_communication_app/data/repositories/message_repository_impl.dart';
+import 'package:human_communication_app/domain/entities/message.dart';
 
 @GenerateMocks([DatabaseDatasource, EncryptionDatasource])
 import 'message_repository_test.mocks.dart';

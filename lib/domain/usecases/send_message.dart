@@ -1,7 +1,7 @@
 // Copyright 2024 Lost In Translation Contributors
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod/riverpod.dart';
 
 import '../../core/di/injection.dart';
 import '../../core/errors/failures.dart';

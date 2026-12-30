@@ -1,7 +1,7 @@
 // Copyright 2024 Lost In Translation Contributors
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod/riverpod.dart';
 
 import '../entities/sentiment_result.dart';
 import '../../ml/sentiment/sentiment_service.dart';

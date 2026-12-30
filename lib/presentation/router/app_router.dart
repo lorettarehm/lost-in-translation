@@ -3,9 +3,9 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/di/injection.dart';
 import '../pages/conversation_page.dart';
 import '../pages/home_page.dart';
 import '../pages/onboarding_page.dart';
@@ -15,7 +15,7 @@ import '../pages/settings_page.dart';
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
-    redirect: _redirect,
+    redirect: (_, state) => _redirect(ref, state),
     routes: [
       GoRoute(
         path: '/',
@@ -41,8 +41,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 });
 
 /// Global redirect: show onboarding if never completed.
-Future<String?> _redirect(_, GoRouterState state) async {
-  final prefs = await SharedPreferences.getInstance();
+Future<String?> _redirect(Ref ref, GoRouterState state) async {
+  final prefs = await ref.read(sharedPreferencesProvider.future);
   final done = prefs.getBool(PreferenceKeys.onboardingComplete) ?? false;
 
   if (!done && state.matchedLocation != '/onboarding') {

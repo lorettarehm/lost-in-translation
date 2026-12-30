@@ -16,8 +16,8 @@ Lost in Translation is a production-ready Flutter application that provides on-d
 
 ## Features
 
-- 🤖 **On-device LLM** — Llama 3.2 3B with Q4_K_M quantisation (< 3 s latency target)
-- 💬 **Sentiment & Emotion Analysis** — DistilBERT, 7 emotion labels
+- 🤖 **On-device LLM (stub today)** — Llama 3.2 3B integration scaffolding is present, with a local stub response until model runtime wiring lands
+- 💬 **Sentiment & Emotion Analysis (stub today)** — DistilBERT integration scaffolding is present, currently returning stubbed on-device results
 - 🔒 **AES-256 Encryption** — all stored data encrypted at rest
 - ♿ **Accessibility-First** — WCAG 2.1 AA, high-contrast & sensory-friendly themes
 - 📵 **Offline-First** — fully functional without network connectivity

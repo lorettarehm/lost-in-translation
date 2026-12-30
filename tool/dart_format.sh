@@ -2,5 +2,5 @@
 
 # This script runs `dart format` on all Dart source files
 
-# Run `dart format` on Dart files in lib, test, integration_test, and tool directories
-dart format lib/**/*.dart test/**/*.dart integration_test/**/*.dart tool/**/*.dart
+# Run `dart format` across project source directories
+dart format lib test tool

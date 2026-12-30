@@ -17,8 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Riverpod state management
 - GoRouter navigation
 - WCAG 2.1 AA accessible themes (light, dark, high-contrast, sensory-friendly)
-- Sentiment analysis via DistilBERT
-- LLM communication assistance via Llama 3.2 3B
+- Sentiment analysis (DistilBERT) scaffolding/stubs added
+- LLM communication assistance (Llama 3.2 3B) scaffolding/stubs added
 - Battery and memory performance monitoring
 - Local-only analytics (no external tracking)
 - Comprehensive unit and widget test suite

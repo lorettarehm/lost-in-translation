@@ -3,8 +3,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../lib/services/battery_service.dart';
-import '../../../../lib/core/constants/app_constants.dart';
+import 'package:human_communication_app/services/battery_service.dart';
+import 'package:human_communication_app/core/constants/app_constants.dart';
 
 void main() {
   late BatteryService service;

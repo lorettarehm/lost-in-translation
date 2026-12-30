@@ -32,10 +32,14 @@ class DatabaseDatasource {
       return await openDatabase(
         path,
         version: DatabaseConstants.schemaVersion,
+        onConfigure: (db) async {
+          await db.execute('PRAGMA foreign_keys = ON');
+        },
         onCreate: _onCreate,
         onUpgrade: _onUpgrade,
       );
     } catch (e, st) {
+      AppLogger.instance.e('Failed to initialise database', e, st);
       throw DatabaseException('Failed to initialise database', e);
     }
   }
@@ -99,6 +103,7 @@ class DatabaseDatasource {
       final db = await database;
       await db.insert(table, row, conflictAlgorithm: ConflictAlgorithm.replace);
     } catch (e, st) {
+      AppLogger.instance.e('upsert failed on $table', e, st);
       throw DatabaseException('upsert failed on $table', e);
     }
   }
@@ -121,6 +126,7 @@ class DatabaseDatasource {
         limit: limit,
       );
     } catch (e, st) {
+      AppLogger.instance.e('query failed on $table', e, st);
       throw DatabaseException('query failed on $table', e);
     }
   }
@@ -135,6 +141,7 @@ class DatabaseDatasource {
       final db = await database;
       return db.delete(table, where: where, whereArgs: whereArgs);
     } catch (e, st) {
+      AppLogger.instance.e('delete failed on $table', e, st);
       throw DatabaseException('delete failed on $table', e);
     }
   }

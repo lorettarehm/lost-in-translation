@@ -4,7 +4,6 @@
 import 'dart:math' as math;
 
 /// Utility helpers shared across the ML pipeline.
-library ml_utils;
 
 /// Simple whitespace tokeniser that splits on word boundaries.
 ///
