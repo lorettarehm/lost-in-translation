@@ -1,0 +1,121 @@
+name: Deploy
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment target'
+        required: true
+        default: 'production'
+        type: choice
+        options: [production, staging]
+
+jobs:
+  build-android:
+    name: Build Android (AAB)
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'production' }}
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build Android App Bundle
+        run: |
+          flutter build appbundle --release \
+            --build-number=${{ github.run_number }}
+
+      - name: Sign AAB
+        # Signing requires KEYSTORE_BASE64, KEY_ALIAS, KEY_PASSWORD, STORE_PASSWORD secrets
+        run: echo "Signing step – configure keystore secrets in repository settings"
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-aab
+          path: build/app/outputs/bundle/release/*.aab
+
+  build-ios:
+    name: Build iOS (IPA)
+    runs-on: macos-latest
+    environment: ${{ github.event.inputs.environment || 'production' }}
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build iOS archive (no codesign for CI)
+        run: |
+          flutter build ios --release --no-codesign \
+            --build-number=${{ github.run_number }}
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build
+          path: build/ios/iphoneos/
+
+  deploy-android:
+    name: Deploy to Google Play
+    needs: build-android
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'production' }}
+    permissions: {}
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - name: Download AAB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-aab
+
+      - name: Upload to Google Play (Internal Track)
+        run: echo "Configure google-play-action with SERVICE_ACCOUNT_JSON secret"
+
+  deploy-ios:
+    name: Deploy to App Store
+    needs: build-ios
+    runs-on: macos-latest
+    environment: ${{ github.event.inputs.environment || 'production' }}
+    permissions: {}
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - name: Download iOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-build
+
+      - name: Upload to TestFlight
+        run: echo "Configure fastlane / deliver with App Store Connect API key secret"
