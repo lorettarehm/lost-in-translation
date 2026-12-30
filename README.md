@@ -34,7 +34,7 @@ Lost in Translation is a production-ready Flutter application that provides on-d
 | State Management | Riverpod 2 |
 | Navigation | GoRouter |
 | Local Database | SQLite (sqflite) |
-| Encryption | AES-256-CBC (encrypt + flutter_secure_storage) |
+| Encryption | AES-256-GCM (encrypt + flutter_secure_storage) |
 | LLM Inference | llama.cpp (iOS) / ONNX Runtime (Android) |
 | Sentiment Analysis | DistilBERT via ONNX |
 | Code Generation | freezed, json_serializable, riverpod_generator |
@@ -130,7 +130,7 @@ See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) for full details.
 ## Privacy & Security
 
 - **Zero telemetry** — no analytics, no crash reporting, no remote logging
-- **AES-256-CBC** encryption for all stored data
+- **AES-256-GCM** authenticated encryption for all stored data
 - **Hardware-backed key storage** (Keychain / Android Keystore)
 - **GDPR-compliant** data deletion via Settings
 

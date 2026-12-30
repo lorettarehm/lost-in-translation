@@ -74,8 +74,8 @@ class EncryptionConstants {
   /// Secure storage key for the AES encryption key.
   static const String storageKeyAlias = 'hca_aes_key_v1';
 
-  /// IV length in bytes for AES-CBC.
-  static const int ivLength = 16;
+  /// Nonce length in bytes for AES-GCM (96-bit nonce).
+  static const int ivLength = 12;
 }
 
 /// Performance budget constants.
